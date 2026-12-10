@@ -4,6 +4,19 @@
 # then runs the real adb unchanged.
 # The agent's tools and brief stay the same: scripts/ecr_trace.py reads the notes later.
 # Noting must never break a command: any failure to write is ignored.
+# The agent's own adb calls (ECR_SHIM_QUIET unset; the harness scripts set it or never send input) may
+# only be `adb shell input <words>` (or `adb shell "input <words>"`): letters, digits, `._-` and spaces,
+# so the device shell cannot be handed `;`, `&&`, `|`, quotes or `$(...)` inside an allowed input command.
+if [ -n "${ECR_ACTION_LOG:-}" ] && [ -z "${ECR_SHIM_QUIET:-}" ] && [ "${1:-}" = shell ]; then
+  case "${2:-}" in input*)
+    for a in "${@:2}"; do
+      case "$a" in ""|*[!A-Za-z0-9_.\ -]*)
+        echo "adb shim: refused. Use: adb shell input tap X Y | swipe X1 Y1 X2 Y2 MS | keyevent KEYCODE_X (type text with scripts/android/type.py)" >&2
+        exit 2 ;;
+      esac
+    done ;;
+  esac
+fi
 if [ -n "${ECR_ACTION_LOG:-}" ] && [ -z "${ECR_SHIM_QUIET:-}" ] && [ "${1:-}" = shell ]; then
   case "${2:-}" in input*|monkey*|am|"am "*)
     # An agent often taps several times after one look. The screen tree is then saved
