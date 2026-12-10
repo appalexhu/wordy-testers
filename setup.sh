@@ -24,9 +24,14 @@ fi
 openssl pkey -in "$PRIV" -pubout -out results_public.pem
 
 SECRETS=$(gh secret list --json name -q '.[].name' 2>/dev/null || true)
+# The APK is encrypted on this machine (tools/publish_encrypted_apk.sh), so the passphrase is kept
+# here too, readable by this user only, and goes to the secret through stdin.
+PASSFILE="$KEYDIR/${REPO//\//_}.apk-passphrase"
 if ! grep -qx ARTIFACT_PASSPHRASE <<<"$SECRETS"; then
-  openssl rand -hex 32 | gh secret set ARTIFACT_PASSPHRASE
-  echo "Secret ARTIFACT_PASSPHRASE set"
+  [ -s "$PASSFILE" ] || (umask 077; openssl rand -hex 32 > "$PASSFILE")
+  chmod 600 "$PASSFILE"
+  gh secret set ARTIFACT_PASSPHRASE < "$PASSFILE"
+  echo "Secret ARTIFACT_PASSPHRASE set from $PASSFILE (keep this file: tools/publish_encrypted_apk.sh needs it)"
 fi
 if ! grep -qxE 'CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY' <<<"$SECRETS"; then
   echo
@@ -66,10 +71,11 @@ if ! git diff --quiet -- results_public.pem 2>/dev/null || ! git ls-files --erro
 fi
 cat <<MSG
 
-Done. Run the demo (2 Android + 2 iOS testers on the demo app, about 20 min):
-  gh workflow run agent-testers.yml
-Follow it:
-  gh run watch
-Then download and decrypt the reports:
-  bash scripts/collect.sh \$(gh run list --workflow agent-testers.yml -L 1 --json databaseId -q '.[0].databaseId')
+Done. Next:
+  1. Publish the encrypted universal APK as a release asset of this repo:
+       tools/publish_encrypted_apk.sh <universal.apk> <tag> $PASSFILE
+  2. Start a run (4 Android personas, about 30-45 min):
+       gh workflow run agent-testers.yml -f apk_release_tag=<tag>
+  3. Download and decrypt the reports:
+       bash scripts/collect.sh \$(gh run list --workflow agent-testers.yml -L 1 --json databaseId -q '.[0].databaseId')
 MSG

@@ -126,8 +126,8 @@ class Matrix(unittest.TestCase):
         self.assertIn("settings put secure high_text_contrast_enabled 1", android)
         for script in (android, ios, web_run):
             self.assertIn("color filter $COLOR_FILTER", script)
-        for plat in ("android", "ios", "web"):
-            self.assertIn("COLOR_FILTER: ${{ matrix.color_filter }}", job(plat))
+        # This repo's workflow runs Android only (the iOS and web jobs were removed)
+        self.assertIn("COLOR_FILTER: ${{ matrix.color_filter }}", job("android"))
         # Before the app starts, so it reads them at launch
         self.assertLess(ios.index("increase_contrast"), ios.index("simctl launch"))
         self.assertLess(ios.index("ReduceMotionEnabled"), ios.index("simctl launch"))
@@ -189,7 +189,7 @@ class Matrix(unittest.TestCase):
         self.assertIn("report spinners that never stop, double submits or errors with no message, not normal loading time", android)
 
     def test_rows_have_every_key_the_jobs_read(self):
-        for platform in ("android", "ios", "web"):
+        for platform in ("android",):   # the only job of this repo's workflow
             used = set(re.findall(r"matrix\.([a-z_]+)", job(platform)))
             for row in rows(platform, "all"):
                 self.assertFalse(used - set(row), f"{platform} job reads {used - set(row)}, missing in {row}")

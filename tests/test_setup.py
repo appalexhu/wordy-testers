@@ -56,8 +56,8 @@ class Setup(unittest.TestCase):
         self.assertIn("Nothing pasted", proc.stdout)
         self.assertNotIn("Warning", proc.stdout)
         self.assertFalse((secrets / "curl-args").exists())   # tokens are not checked online
-        self.assertIn("about 20 min", proc.stdout)
-        self.assertIn("gh run watch", proc.stdout)
+        self.assertIn("publish_encrypted_apk.sh", proc.stdout)
+        self.assertIn("-f apk_release_tag=", proc.stdout)
 
     def test_api_key_refused_then_accepted_never_on_the_command_line(self):
         proc, secrets = self.run_setup("2\nsk-ant-api03-bad\nsk-ant-api03-good\n")

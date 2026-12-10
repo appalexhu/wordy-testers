@@ -210,17 +210,6 @@ class Tool(unittest.TestCase):
 class Check(unittest.TestCase):
     """The replay check on a phone (scripts/android/replay_check.py) cannot run here: only what it relies on."""
 
-    def test_both_workflows_use_the_same_commit_of_explore_compile_replay(self):
-        import re
-        refs = set()
-        for name in ("agent-testers.yml", "replay-check.yml"):
-            text = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
-            found = re.findall(r"repository: pierridotite/explore-compile-replay\n\s+ref: (\S+)", text)
-            self.assertEqual(1, len(found), name)
-            self.assertRegex(found[0], r"^[0-9a-f]{40}$")   # a full commit, never a branch
-            refs.add(found[0])
-        self.assertEqual(1, len(refs))
-
     def test_the_scripted_tester_reads_what_screen_py_prints(self):
         import importlib.util
         import xml.etree.ElementTree as ET

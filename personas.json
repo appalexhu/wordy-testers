@@ -214,5 +214,41 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "zsofi",
+    "platform": "android",
+    "profile": "Office worker, 34, Hungarian native, refreshes her school English (A2) in 10-minute sessions on the bus.",
+    "goal": "Get through onboarding without an account, finish her first English lesson, then see where her progress and daily goal are shown.",
+    "locale": "hu-HU",
+    "geo": [47.4979, 19.0402],
+    "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "carmen",
+    "platform": "android",
+    "profile": "University student, 22, Spanish native, needs B2 English for an Erasmus semester, impatient, dark mode everywhere.",
+    "goal": "Reach real English content as fast as possible, skipping optional steps, and learn a few words from a short video clip.",
+    "locale": "es-ES",
+    "geo": [40.4168, -3.7038],
+    "device": {"name": "Pixel 6, Android 13", "profile": "pixel_6", "android_api": 33, "font_scale": 1.0, "theme": "dark"}
+  },
+  {
+    "id": "lukas",
+    "platform": "android",
+    "profile": "Engineer, 45, German native, starts Spanish from zero before a holiday in Spain, uses larger text.",
+    "goal": "Choose Spanish as a total beginner, do the first lesson, and note every explanation that is untranslated, cut off or confusing in German.",
+    "locale": "de-DE",
+    "geo": [52.52, 13.405],
+    "device": {"name": "Pixel 5, Android 12", "profile": "pixel_5", "android_api": 31, "font_scale": 1.3, "theme": "light"}
+  },
+  {
+    "id": "omar",
+    "platform": "android",
+    "profile": "Pharmacist, 39, Arabic native, improves his English for international conferences, expects right-to-left layouts.",
+    "goal": "Go through onboarding, one lesson and the settings, and check that text, icons, arrows and progress bars are mirrored right to left.",
+    "locale": "ar-EG",
+    "geo": [30.0444, 31.2357],
+    "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.15, "theme": "light"}
   }
 ]
