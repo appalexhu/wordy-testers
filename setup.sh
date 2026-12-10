@@ -7,7 +7,7 @@
 set -euo pipefail
 command -v gh >/dev/null || { echo "Install the GitHub CLI first: https://cli.github.com"; exit 1; }
 command -v openssl >/dev/null || { echo "openssl is required"; exit 1; }
-gh auth status >/dev/null 2>&1 || { echo "Run: gh auth login"; exit 1; }
+gh api user -q .login >/dev/null 2>&1 || { echo "Run: gh auth login"; exit 1; }
 REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 echo "Setting up agent testers for $REPO"
 if [ "$(gh repo view --json visibility -q .visibility 2>/dev/null)" = PRIVATE ]; then
